@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusCart — Your Campus. Your Marketplace.</title>
+  <meta name="description" content="Buy and sell items within your college campus. CampusCart connects students for a smarter campus economy.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛒</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;0,9..144,900;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<div id="navbar-wrap"></div>
+
+<!-- Hero Section (Converse Style Editorial Banner) -->
+<section class="hero-editorial">
+  <div class="container" style="position:relative;width:100%;">
+    <div class="hero-editorial-content">
+      <div class="hero-editorial-badge">Campus Marketplace</div>
+      <h1 class="hero-editorial-title">
+        Your Campus.<br>
+        Your <em>Marketplace.</em>
+      </h1>
+      <p class="hero-editorial-subtitle">
+        Buy and sell pre-loved textbooks, electronics, hostel furniture, sneakers, and college gear directly within your college community. Fast, free, and student-to-student.
+      </p>
+
+      <div class="hero-editorial-actions">
+        <a href="marketplace.html" class="btn-pill-cream">Browse Items</a>
+        <a href="sell.html" class="btn-pill-glass">+ Sell an Item</a>
+      </div>
+
+      <!-- Working Hero Search Bar -->
+      <div class="hero-editorial-search">
+        <input type="text" id="hero-search" placeholder="Search for headphones, books, calculator…">
+        <button id="hero-search-btn">🔍 Search</button>
+      </div>
+
+      <!-- Live Active Stats Pill -->
+      <div style="margin-top:20px;display:inline-flex;align-items:center;gap:12px;background:rgba(255,255,255,0.12);padding:6px 16px;border-radius:9999px;backdrop-filter:blur(6px);font-size:13px;color:#e2e8f0;">
+        <span>🔥 <strong id="hero-stat-items" style="color:#ffffff;">0</strong> active campus listings</span>
+        <span>•</span>
+        <span>100% Free for Students</span>
+      </div>
+    </div>
+
+    <!-- Carousel Slide Controls (Converse Reference) -->
+    <div class="hero-carousel-controls">
+      <div class="carousel-indicator-pill">
+        <span style="font-size:11px;opacity:0.8;">❚❚</span>
+        <span id="hero-slide-counter">01 / 03</span>
+      </div>
+      <button class="carousel-circle-btn" id="hero-prev-btn" aria-label="Previous slide">&lsaquo;</button>
+      <button class="carousel-circle-btn" id="hero-next-btn" aria-label="Next slide">&rsaquo;</button>
+    </div>
+  </div>
+</section>
+
+<!-- 3 Large Image Category Cards (Matching Converse Screenshot below Hero) -->
+<section class="featured-image-categories">
+  <div class="container">
+    <div class="featured-image-grid">
+      <!-- Card 1: Electronics -->
+      <div class="featured-image-card" style="background-image:url('https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&q=80')" onclick="window.location.href='marketplace.html?cat=Electronics'">
+        <div class="featured-image-card-content">
+          <div class="featured-image-tag">Student Tech</div>
+          <div class="featured-image-title">Audio, Gadgets &amp; Laptops</div>
+        </div>
+      </div>
+      <!-- Card 2: Books & Study -->
+      <div class="featured-image-card" style="background-image:url('https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=800&q=80')" onclick="window.location.href='marketplace.html?cat=Books+%26+Study'">
+        <div class="featured-image-card-content">
+          <div class="featured-image-tag">Academic Resources</div>
+          <div class="featured-image-title">Textbooks, Notes &amp; Exams</div>
+        </div>
+      </div>
+      <!-- Card 3: Hostel & Furniture -->
+      <div class="featured-image-card" style="background-image:url('https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800&q=80')" onclick="window.location.href='marketplace.html?cat=Hostel+%26+Furniture'">
+        <div class="featured-image-card-content">
+          <div class="featured-image-tag">Dorm Living</div>
+          <div class="featured-image-title">Desks, Chairs &amp; Hostel Gear</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 Categories Section (Preserving all filter functionality) -->
+<section class="categories-section" style="background:#ffffff;padding:20px 0 40px;">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Explore Categories</h2>
+        <p class="section-subtitle">Find exactly what you need across your college</p>
+      </div>
+      <a href="marketplace.html" class="view-all">View All →</a>
+    </div>
+    <div class="category-grid">
+      <div class="category-card cat-electronics" data-cat="Electronics">
+        <div class="category-icon">💻</div>
+        <div class="category-name">Electronics</div>
+        <div class="category-count" id="count-Electronics">Loading…</div>
+      </div>
+      <div class="category-card cat-books" data-cat="Books & Study">
+        <div class="category-icon">📚</div>
+        <div class="category-name">Books & Study</div>
+        <div class="category-count" id="count-Books & Study">Loading…</div>
+      </div>
+      <div class="category-card cat-hostel" data-cat="Hostel & Furniture">
+        <div class="category-icon">🛋️</div>
+        <div class="category-name">Hostel & Furniture</div>
+        <div class="category-count" id="count-Hostel & Furniture">Loading…</div>
+      </div>
+      <div class="category-card cat-fashion" data-cat="Fashion">
+        <div class="category-icon">👕</div>
+        <div class="category-name">Fashion</div>
+        <div class="category-count" id="count-Fashion">Loading…</div>
+      </div>
+      <div class="category-card cat-sports" data-cat="Sports & Others">
+        <div class="category-icon">⚽</div>
+        <div class="category-name">Sports & Others</div>
+        <div class="category-count" id="count-Sports & Others">Loading…</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Latest Products Section -->
+<section class="products-section" style="background:#f8fafc;padding:56px 0;">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <h2 class="section-title">Latest Listings</h2>
+        <p class="section-subtitle">Fresh items posted by verified students</p>
+      </div>
+      <a href="marketplace.html" class="view-all">See All →</a>
+    </div>
+    <div class="product-grid" id="home-products"></div>
+  </div>
+</section>
+
+<!-- Sell CTA Banner -->
+<section style="padding: 56px 0;background:#ffffff;">
+  <div class="container">
+    <div class="sell-cta">
+      <div class="sell-cta-text">
+        <h2>Got something you no longer need?</h2>
+        <p>Turn your unused books, gadgets, furniture, and clothes into cash. Listing on CampusCart is completely free — reach thousands of students on your campus instantly.</p>
+      </div>
+      <div class="sell-cta-actions">
+        <a href="sell.html" class="btn btn-secondary btn-lg">📦 Start Selling</a>
+        <a href="marketplace.html" class="btn btn-outline-white btn-lg">🛍️ Browse First</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="navbar-logo" style="margin-bottom:14px;">
+          <div class="logo-icon-svg" style="background:#1e293b;border-color:#334155;">
+            <svg width="34" height="34" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M3 7H8.5L13 26H34L38 11H10.5" stroke="#60A5FA" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="15.5" cy="32.5" r="2.8" fill="#60A5FA"/>
+              <circle cx="31.5" cy="32.5" r="2.8" fill="#60A5FA"/>
+              <polygon points="23.5,8 32,13 23.5,18 15,13" fill="#0F172A" stroke="#60A5FA" stroke-width="1.2"/>
+              <path d="M18 15V19.5C18 21.2 20.5 22.5 23.5 22.5C26.5 22.5 29 21.2 29 19.5V15" fill="#0F172A"/>
+              <path d="M23.5 13L14 16.5V20" stroke="#60A5FA" stroke-width="1.3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="logo-text" style="font-size:24px;"><span style="color:#ffffff;">Campus</span><span class="logo-cart" style="color:#60a5fa;">Cart</span></span>
+        </div>
+        <p>The student-to-student marketplace. Buy, sell, and trade within your campus community for free.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Marketplace</h4>
+        <ul>
+          <li><a href="marketplace.html">Browse Items</a></li>
+          <li><a href="marketplace.html?cat=Electronics">Electronics</a></li>
+          <li><a href="marketplace.html?cat=Books+%26+Study">Books & Study</a></li>
+          <li><a href="marketplace.html?cat=Hostel+%26+Furniture">Hostel & Furniture</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Sellers</h4>
+        <ul>
+          <li><a href="sell.html">List an Item</a></li>
+          <li><a href="my-listings.html">My Listings</a></li>
+          <li><a href="profile.html">My Profile</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Account</h4>
+        <ul>
+          <li><a href="auth.html">Login</a></li>
+          <li><a href="auth.html">Register</a></li>
+          <li><a href="profile.html">Profile</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 CampusCart. All rights reserved.</p>
+      <div class="footer-badges">
+        <span class="footer-badge">🔒 Safe</span>
+        <span class="footer-badge">🆓 Free</span>
+        <span class="footer-badge">🎓 Students Only</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/app.js"></script>
+<script>
+  // Render navbar
+  CC.renderNavbar('home');
+
+  // Hero search
+  const heroSearch = document.getElementById('hero-search');
+  const heroBtn = document.getElementById('hero-search-btn');
+  heroBtn.addEventListener('click', () => {
+    if (heroSearch.value.trim()) {
+      window.location.href = `marketplace.html?q=${encodeURIComponent(heroSearch.value.trim())}`;
+    }
+  });
+  heroSearch.addEventListener('keydown', e => {
+    if (e.key === 'Enter') heroBtn.click();
+  });
+
+  // Category cards click (Preserved 100%)
+  document.querySelectorAll('.category-card').forEach(card => {
+    card.addEventListener('click', () => {
+      const cat = card.dataset.cat;
+      window.location.href = `marketplace.html?cat=${encodeURIComponent(cat)}`;
+    });
+  });
+
+  // Load products (Preserved 100%)
+  function renderHomeProducts() {
+    const products = CC.products.getAll().slice(0, 8);
+    const grid = document.getElementById('home-products');
+    if (!products.length) {
+      grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1"><div class="empty-icon">📭</div><h3>No listings yet</h3><p>Be the first to list something!</p><a href="sell.html" class="btn btn-primary">List an Item</a></div>`;
+      return;
+    }
+    grid.innerHTML = products.map(p => renderProductCard(p)).join('');
+    grid.querySelectorAll('.product-card').forEach(card => {
+      card.addEventListener('click', () => {
+        window.location.href = `product.html?id=${card.dataset.id}`;
+      });
+    });
+  }
+
+  function renderProductCard(p) {
+    const isSold = p.status === 'sold';
+    const price = CC.formatPrice(p.price);
+    const condClass = CC.conditionBadge(p.condition);
+    return `<div class="product-card" data-id="${p.id}">
+      <div class="product-img-wrap">
+        <img class="product-img" src="${p.images && p.images[0] ? p.images[0] : 'https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=400&q=70'}" alt="${p.title}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=400&q=70'">
+        <span class="product-badge badge-${condClass}">${p.condition}</span>
+        ${p.price === 0 ? '<span class="product-badge badge-free" style="left:auto;right:10px">FREE</span>' : ''}
+        ${isSold ? `<div class="sold-overlay"><div class="sold-stamp">SOLD</div></div>` : ''}
+      </div>
+      <div class="product-info">
+        <span class="product-category-tag">${p.category}</span>
+        <div class="product-name">${p.title}</div>
+        <div class="product-price ${p.price === 0 ? 'free' : ''}">${price}</div>
+        <div class="product-meta">
+          <span class="location">📍 ${p.location}</span>
+          <span>${CC.formatDate(p.date)}</span>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  // Category counts (Preserved 100%)
+  function renderCategoryCounts() {
+    const products = CC.products.getAll();
+    const statEl = document.getElementById('hero-stat-items');
+    if (statEl) {
+      statEl.textContent = products.filter(p => p.status === 'available').length;
+    }
+    CC.CATEGORIES.forEach(cat => {
+      const el = document.getElementById('count-' + cat);
+      if (el) {
+        const count = products.filter(p => p.category === cat && p.status === 'available').length;
+        el.textContent = count + (count === 1 ? ' item' : ' items');
+      }
+    });
+  }
+
+  // Hero background slide switch (Converse style)
+  const heroSlides = [
+    {
+      bg: "linear-gradient(to right, rgba(15, 23, 42, 0.85) 0%, rgba(15, 23, 42, 0.55) 50%, rgba(15, 23, 42, 0.3) 100%), url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=1600&q=85')",
+      label: "01 / 03"
+    },
+    {
+      bg: "linear-gradient(to right, rgba(15, 23, 42, 0.85) 0%, rgba(15, 23, 42, 0.55) 50%, rgba(15, 23, 42, 0.3) 100%), url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1600&q=85')",
+      label: "02 / 03"
+    },
+    {
+      bg: "linear-gradient(to right, rgba(15, 23, 42, 0.85) 0%, rgba(15, 23, 42, 0.55) 50%, rgba(15, 23, 42, 0.3) 100%), url('https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=1600&q=85')",
+      label: "03 / 03"
+    }
+  ];
+  let currentSlide = 0;
+  const heroSection = document.querySelector('.hero-editorial');
+  const slideCounter = document.getElementById('hero-slide-counter');
+
+  function updateHeroSlide(idx) {
+    currentSlide = (idx + heroSlides.length) % heroSlides.length;
+    if (heroSection) heroSection.style.backgroundImage = heroSlides[currentSlide].bg;
+    if (slideCounter) slideCounter.textContent = heroSlides[currentSlide].label;
+  }
+
+  document.getElementById('hero-prev-btn')?.addEventListener('click', () => updateHeroSlide(currentSlide - 1));
+  document.getElementById('hero-next-btn')?.addEventListener('click', () => updateHeroSlide(currentSlide + 1));
+
+  renderHomeProducts();
+  renderCategoryCounts();
+</script>
+</body>
+</html>
