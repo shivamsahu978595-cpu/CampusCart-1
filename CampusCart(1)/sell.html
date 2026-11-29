@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sell an Item — CampusCart</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛒</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="navbar-wrap"></div>
+
+<div class="page-hero">
+  <div class="container">
+    <h1>📦 Sell an Item</h1>
+    <p>List your unused items and reach students on your campus instantly</p>
+  </div>
+</div>
+
+<div class="sell-page" id="sell-page-content">
+  <div class="container">
+    <div class="form-card">
+      <h2>Create a New Listing</h2>
+      <p class="form-desc">Fill in the details below. Your listing will appear on the marketplace immediately.</p>
+
+      <form id="sell-form" novalidate>
+
+        <!-- Product Title -->
+        <div class="form-group">
+          <label class="form-label" for="title">Product Title <span class="required">*</span></label>
+          <input type="text" id="title" class="form-input" placeholder="e.g. Sony WH-1000XM4 Headphones" maxlength="80">
+          <div class="form-error hidden" id="title-error">❗ Please enter a product title.</div>
+        </div>
+
+        <div class="form-row">
+          <!-- Price -->
+          <div class="form-group">
+            <label class="form-label" for="price">Price (₹) <span class="required">*</span></label>
+            <input type="number" id="price" class="form-input" placeholder="Enter price" min="0" max="50000" step="1">
+            <div class="form-hint">Enter 0 for free items. Max ₹50,000.</div>
+            <div class="form-error hidden" id="price-error">❗ Please enter a valid price (₹0–₹50,000).</div>
+          </div>
+
+          <!-- Condition -->
+          <div class="form-group">
+            <label class="form-label" for="condition">Condition <span class="required">*</span></label>
+            <select id="condition" class="form-select">
+              <option value="">Select condition</option>
+              <option value="New">New</option>
+              <option value="Like New">Like New</option>
+              <option value="Good">Good</option>
+              <option value="Fair">Fair</option>
+            </select>
+            <div class="form-error hidden" id="condition-error">❗ Please select the item condition.</div>
+          </div>
+        </div>
+
+        <!-- Category -->
+        <div class="form-group">
+          <label class="form-label" for="category">Category <span class="required">*</span></label>
+          <select id="category" class="form-select">
+            <option value="">Select a category</option>
+            <option value="Electronics">💻 Electronics</option>
+            <option value="Books & Study">📚 Books & Study</option>
+            <option value="Hostel & Furniture">🛋️ Hostel & Furniture</option>
+            <option value="Fashion">👕 Fashion</option>
+            <option value="Sports & Others">⚽ Sports & Others</option>
+          </select>
+          <div class="form-error hidden" id="category-error">❗ Please select a category.</div>
+        </div>
+
+        <!-- Description -->
+        <div class="form-group">
+          <label class="form-label" for="description">Description <span class="required">*</span></label>
+          <textarea id="description" class="form-textarea" placeholder="Describe your item — age, usage, any defects, what's included, pickup info, etc." maxlength="1000"></textarea>
+          <div class="form-hint"><span id="desc-count">0</span>/1000 characters (min. 20)</div>
+          <div class="form-error hidden" id="description-error">❗ Please write a short description (at least 20 characters).</div>
+        </div>
+
+        <div class="form-row">
+          <!-- Phone -->
+          <div class="form-group">
+            <label class="form-label" for="phone">Your Phone Number <span class="required">*</span></label>
+            <input type="tel" id="phone" class="form-input" placeholder="e.g. 9876543210" maxlength="10">
+            <div class="form-hint">Indian mobile number (10 digits, starts with 6–9)</div>
+            <div class="form-error hidden" id="phone-error">❗ Enter a valid 10-digit Indian mobile number.</div>
+          </div>
+
+          <!-- Location -->
+          <div class="form-group">
+            <label class="form-label" for="location">Campus / Location <span class="required">*</span></label>
+            <input type="text" id="location" class="form-input" placeholder="e.g. VIT Vellore, Tamil Nadu" maxlength="80">
+            <div class="form-error hidden" id="location-error">❗ Please enter your campus location.</div>
+          </div>
+        </div>
+
+        <!-- Images -->
+        <div class="form-group">
+          <label class="form-label">Product Images <span style="color:var(--text-muted);font-weight:500">(up to 5)</span></label>
+          <div class="image-upload-area" id="upload-area">
+            <input type="file" id="imageInput" accept="image/jpeg,image/png,image/webp,image/jpg" multiple style="display:none">
+            <div class="upload-icon">📸</div>
+            <div class="upload-text">Click to upload images or drag & drop</div>
+            <div class="upload-hint">JPG, PNG, WEBP — up to 5 images (Max 5MB each). First image is cover.</div>
+          </div>
+          <div class="image-previews" id="image-previews"></div>
+          <div class="form-error hidden" id="image-error">❗ Maximum 5 images allowed.</div>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" class="btn btn-primary btn-lg w-full" id="submit-btn">
+          🚀 List My Item
+        </button>
+
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Success Modal -->
+<div class="modal-overlay" id="success-modal">
+  <div class="modal">
+    <div class="modal-icon">🎉</div>
+    <h3>Listing Created!</h3>
+    <p>Your item has been listed on CampusCart and is now visible to all students on the marketplace.</p>
+    <div class="modal-actions">
+      <button class="btn btn-outline" id="view-listing-btn">View Listing</button>
+      <a href="marketplace.html" class="btn btn-primary">Browse Marketplace</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="footer-bottom" style="border-top:none;padding-top:0">
+      <p>© 2026 CampusCart</p>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-client.js"></script>
+<script src="js/app.js"></script>
+<script>
+  CC.renderNavbar('sell');
+
+  function checkAuthRequirement() {
+    if (!CC.auth.isLoggedIn()) {
+      document.getElementById('sell-page-content').innerHTML = `
+        <div class="container">
+          <div class="empty-state" style="padding:100px 20px">
+            <div class="empty-icon">🔐</div>
+            <h3>Login Required</h3>
+            <p>You need to be logged in to list an item on CampusCart.</p>
+            <a href="auth.html?next=sell" class="btn btn-primary">Login / Register</a>
+          </div>
+        </div>`;
+      CC.toast('Please login to list an item.', 'warning');
+      return false;
+    }
+    return true;
+  }
+
+  const isAuthed = checkAuthRequirement();
+  window.addEventListener('cc:auth-change', () => {
+    CC.renderNavbar('sell');
+    checkAuthRequirement();
+  });
+
+  if (isAuthed) {
+    const user = CC.auth.getCurrentUser();
+    if (user && user.phone) {
+      const phoneInput = document.getElementById('phone');
+      if (phoneInput && !phoneInput.value) phoneInput.value = user.phone;
+    }
+  }
+
+  // Description counter
+  const descEl = document.getElementById('description');
+  const descCount = document.getElementById('desc-count');
+  if (descEl && descCount) {
+    descEl.addEventListener('input', () => { descCount.textContent = descEl.value.length; });
+  }
+
+  // Image handling
+  let selectedImages = []; // Array of { file: File, previewUrl: string }
+
+  const uploadArea = document.getElementById('upload-area');
+  const imageInput = document.getElementById('imageInput');
+  const previewsEl = document.getElementById('image-previews');
+
+  if (uploadArea && imageInput) {
+    uploadArea.addEventListener('click', () => imageInput.click());
+
+    uploadArea.addEventListener('dragover', e => {
+      e.preventDefault();
+      uploadArea.classList.add('drag-over');
+    });
+    uploadArea.addEventListener('dragleave', () => uploadArea.classList.remove('drag-over'));
+    uploadArea.addEventListener('drop', e => {
+      e.preventDefault();
+      uploadArea.classList.remove('drag-over');
+      handleFiles(Array.from(e.dataTransfer.files).filter(f => f.type.startsWith('image/')));
+    });
+
+    imageInput.addEventListener('change', e => {
+      handleFiles(Array.from(e.target.files));
+      imageInput.value = '';
+    });
+  }
+
+  async function handleFiles(files) {
+    const remaining = 5 - selectedImages.length;
+    const toAdd = files.slice(0, remaining);
+
+    for (const f of toAdd) {
+      if (f.size > 5 * 1024 * 1024) {
+        CC.toast(`"${f.name}" exceeds the 5MB file size limit.`, 'error');
+        continue;
+      }
+      const previewUrl = await CC.fileToBase64(f);
+      selectedImages.push({ file: f, previewUrl });
+    }
+    renderPreviews();
+    if (files.length > remaining) {
+      document.getElementById('image-error').classList.remove('hidden');
+      setTimeout(() => document.getElementById('image-error').classList.add('hidden'), 3500);
+    }
+  }
+
+  function renderPreviews() {
+    if (!previewsEl) return;
+    previewsEl.innerHTML = selectedImages.map((img, i) => `
+      <div class="preview-item">
+        <img src="${img.previewUrl}" alt="Preview ${i+1}">
+        <button type="button" class="preview-remove" data-idx="${i}" title="Remove">✕</button>
+        ${i === 0 ? '<div style="position:absolute;bottom:4px;left:4px;background:var(--primary);color:white;font-size:9px;padding:1px 5px;border-radius:3px;font-weight:700">COVER</div>' : ''}
+      </div>`).join('');
+
+    previewsEl.querySelectorAll('.preview-remove').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        selectedImages.splice(Number(btn.dataset.idx), 1);
+        renderPreviews();
+      });
+    });
+  }
+
+  // Validation helpers
+  function showError(id, show) {
+    const el = document.getElementById(id);
+    if (el) el.classList.toggle('hidden', !show);
+    const input = document.getElementById(id.replace('-error', ''));
+    if (input) input.classList.toggle('error', show);
+  }
+
+  // Form submit
+  const sellForm = document.getElementById('sell-form');
+  if (sellForm) {
+    sellForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const user = CC.auth.getCurrentUser();
+      if (!user) {
+        CC.toast('Please log in to list an item.', 'error');
+        return;
+      }
+
+      const title = document.getElementById('title').value.trim();
+      const priceVal = document.getElementById('price').value;
+      const condition = document.getElementById('condition').value;
+      const category = document.getElementById('category').value;
+      const description = document.getElementById('description').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const location = document.getElementById('location').value.trim();
+      const price = parseFloat(priceVal);
+
+      let valid = true;
+
+      if (!title) { showError('title-error', true); valid = false; } else showError('title-error', false);
+      if (priceVal === '' || isNaN(price) || price < 0 || price > 50000) { showError('price-error', true); valid = false; } else showError('price-error', false);
+      if (!condition) { showError('condition-error', true); valid = false; } else showError('condition-error', false);
+      if (!category) { showError('category-error', true); valid = false; } else showError('category-error', false);
+      if (!description || description.length < 20) { showError('description-error', true); valid = false; } else showError('description-error', false);
+      if (!CC.validate.phone(phone)) { showError('phone-error', true); valid = false; } else showError('phone-error', false);
+      if (!location) { showError('location-error', true); valid = false; } else showError('location-error', false);
+
+      if (!valid) {
+        CC.toast('Please check and fill all required fields.', 'error');
+        return;
+      }
+
+      const btn = document.getElementById('submit-btn');
+      btn.disabled = true;
+
+      try {
+        // Upload images to Supabase Storage if present
+        let uploadedUrls = [];
+        if (selectedImages.length > 0) {
+          btn.textContent = `⏳ Uploading image 1 of ${selectedImages.length} to storage…`;
+          for (let i = 0; i < selectedImages.length; i++) {
+            btn.textContent = `⏳ Uploading image ${i + 1} of ${selectedImages.length}…`;
+            try {
+              const url = await CC.storage.uploadProductImage(selectedImages[i].file, user.id);
+              uploadedUrls.push(url);
+            } catch (upErr) {
+              console.warn('Image upload error:', upErr);
+              CC.toast(`Image ${i + 1} upload failed: ` + (upErr.message || 'Storage error'), 'warning');
+            }
+          }
+        }
+
+        btn.textContent = '⏳ Saving product listing…';
+
+        const result = await CC.products.add({
+          title,
+          price,
+          category,
+          condition,
+          description,
+          phone,
+          location,
+          images: uploadedUrls
+        });
+
+        if (!result.ok) {
+          CC.toast('Failed to create listing: ' + result.error, 'error');
+          btn.disabled = false;
+          btn.textContent = '🚀 List My Item';
+          return;
+        }
+
+        btn.disabled = false;
+        btn.textContent = '🚀 List My Item';
+
+        // Show success modal
+        const modal = document.getElementById('success-modal');
+        modal.classList.add('open');
+
+        document.getElementById('view-listing-btn').onclick = () => {
+          window.location.href = `product.html?id=${encodeURIComponent(result.product.id)}`;
+        };
+
+      } catch (err) {
+        console.error('Listing error:', err);
+        CC.toast('An unexpected error occurred: ' + (err.message || 'Please try again.'), 'error');
+        btn.disabled = false;
+        btn.textContent = '🚀 List My Item';
+      }
+    });
+  }
+
+  // Close modal on backdrop click
+  document.getElementById('success-modal')?.addEventListener('click', function(e) {
+    if (e.target === this) this.classList.remove('open');
+  });
+</script>
+</body>
+</html>

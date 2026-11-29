@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Browse Items — CampusCart</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛒</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="navbar-wrap"></div>
+
+<div class="page-hero">
+  <div class="container">
+    <h1>🛍️ Browse Items</h1>
+    <p>Discover great deals from students on your campus</p>
+  </div>
+</div>
+
+<div class="marketplace-page">
+  <div class="container">
+
+    <!-- Toolbar -->
+    <div class="marketplace-toolbar">
+      <div class="marketplace-search">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="search-input" placeholder="Search products, books, electronics…">
+      </div>
+      <select class="filter-select" id="sort-select">
+        <option value="newest">Newest First</option>
+        <option value="price_asc">Price: Low to High</option>
+        <option value="price_desc">Price: High to Low</option>
+      </select>
+      <button class="clear-filters-btn" id="clear-btn">✕ Clear Filters</button>
+    </div>
+
+    <!-- Category Pills -->
+    <div class="category-pills">
+      <button class="category-pill active" data-cat="All">🏷️ All Categories</button>
+      <button class="category-pill" data-cat="Electronics">💻 Electronics</button>
+      <button class="category-pill" data-cat="Books & Study">📚 Books & Study</button>
+      <button class="category-pill" data-cat="Hostel & Furniture">🛋️ Hostel & Furniture</button>
+      <button class="category-pill" data-cat="Fashion">👕 Fashion</button>
+      <button class="category-pill" data-cat="Sports & Others">⚽ Sports & Others</button>
+    </div>
+
+    <!-- Results info -->
+    <div class="results-info" id="results-info"></div>
+
+    <!-- Product Grid -->
+    <div class="product-grid" id="product-grid"></div>
+
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="container">
+    <div class="footer-bottom" style="border-top:none;padding-top:0">
+      <p>© 2026 CampusCart. All rights reserved.</p>
+      <div class="footer-badges">
+        <a href="index.html" style="color:rgba(255,255,255,0.5);font-size:13px">← Back to Home</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase-client.js"></script>
+<script src="js/app.js"></script>
+<script>
+  CC.renderNavbar('marketplace');
+  window.addEventListener('cc:auth-change', () => CC.renderNavbar('marketplace'));
+
+  let currentQuery = '';
+  let currentCategory = 'All';
+  let currentSort = 'newest';
+
+  // Parse URL params
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('q')) currentQuery = params.get('q');
+  if (params.get('cat')) currentCategory = params.get('cat');
+
+  // Set initial UI state
+  document.getElementById('search-input').value = currentQuery;
+  document.querySelectorAll('.category-pill').forEach(p => {
+    p.classList.toggle('active', p.dataset.cat === currentCategory);
+  });
+
+  async function renderProducts() {
+    const grid = document.getElementById('product-grid');
+    const info = document.getElementById('results-info');
+
+    grid.innerHTML = `
+      <div style="grid-column:1/-1;text-align:center;padding:60px 0;color:var(--text-muted)">
+        <div style="font-size:36px;margin-bottom:12px;animation:spin 1s infinite linear">⏳</div>
+        <p>Loading items from campus…</p>
+      </div>`;
+
+    const results = await CC.products.search(currentQuery, currentCategory, currentSort);
+
+    const catLabel = currentCategory === 'All' ? 'all categories' : currentCategory;
+    info.innerHTML = `Showing <strong>${results.length}</strong> item${results.length !== 1 ? 's' : ''} in <strong>${catLabel}</strong>${currentQuery ? ` for "<strong>${escapeHtml(currentQuery)}</strong>"` : ''}`;
+
+    if (!results.length) {
+      grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1">
+        <div class="empty-icon">🔍</div>
+        <h3>No items found</h3>
+        <p>Try a different search term or category, or be the first to list an item!</p>
+        <button class="btn btn-primary" id="empty-clear">Clear Filters</button>
+      </div>`;
+      document.getElementById('empty-clear')?.addEventListener('click', clearFilters);
+      return;
+    }
+
+    grid.innerHTML = results.map(p => {
+      const coverImg = (p.images && p.images[0]) ? p.images[0] : (p.image_url || 'https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=400&q=70');
+      const isSold = p.status === 'sold';
+      return `
+      <div class="product-card" data-id="${p.id}">
+        <div class="product-img-wrap">
+          <img class="product-img" src="${coverImg}" alt="${escapeHtml(p.title)}" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=400&q=70'">
+          <span class="product-badge badge-${CC.conditionBadge(p.condition)}">${p.condition}</span>
+          ${p.price === 0 ? '<span class="product-badge badge-free" style="left:auto;right:10px">FREE</span>' : ''}
+          ${isSold ? `<div class="sold-overlay"><div class="sold-stamp">SOLD</div></div>` : ''}
+        </div>
+        <div class="product-info">
+          <span class="product-category-tag">${p.category}</span>
+          <div class="product-name">${escapeHtml(p.title)}</div>
+          <div class="product-price ${p.price === 0 ? 'free' : ''}">${CC.formatPrice(p.price)}</div>
+          <div class="product-meta">
+            <span class="location">📍 ${escapeHtml(p.location)}</span>
+            <span>${CC.formatDate(p.date)}</span>
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+
+    grid.querySelectorAll('.product-card').forEach(card => {
+      card.addEventListener('click', () => {
+        window.location.href = `product.html?id=${encodeURIComponent(card.dataset.id)}`;
+      });
+    });
+  }
+
+  function escapeHtml(str) {
+    if (!str) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
+  }
+
+  function clearFilters() {
+    currentQuery = '';
+    currentCategory = 'All';
+    currentSort = 'newest';
+    document.getElementById('search-input').value = '';
+    document.getElementById('sort-select').value = 'newest';
+    document.querySelectorAll('.category-pill').forEach(p => {
+      p.classList.toggle('active', p.dataset.cat === 'All');
+    });
+    history.replaceState({}, '', 'marketplace.html');
+    renderProducts();
+  }
+
+  // Search input debounce
+  let searchTimeout;
+  document.getElementById('search-input').addEventListener('input', e => {
+    clearTimeout(searchTimeout);
+    searchTimeout = setTimeout(() => {
+      currentQuery = e.target.value;
+      renderProducts();
+    }, 280);
+  });
+
+  document.getElementById('sort-select').addEventListener('change', e => {
+    currentSort = e.target.value;
+    renderProducts();
+  });
+
+  document.getElementById('clear-btn').addEventListener('click', clearFilters);
+
+  document.querySelectorAll('.category-pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      document.querySelectorAll('.category-pill').forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      currentCategory = pill.dataset.cat;
+      renderProducts();
+    });
+  });
+
+  renderProducts();
+</script>
+</body>
+</html>
